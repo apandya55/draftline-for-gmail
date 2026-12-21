@@ -1,0 +1,13 @@
+{
+  "name": "draftline-for-gmail",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Turn a one-line note into an email you can edit, inside Gmail, with your own AI API key.",
+  "license": "MIT",
+  "scripts": {
+    "test:unit": "node --test test/unit.test.mjs",
+    "test:e2e": "node test/e2e.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "pack": "mkdir -p dist && rm -f dist/draftline-1.1.0.zip && zip -r dist/draftline-1.1.0.zip manifest.json background.js content icons lib options ui -x '*.DS_Store'"
+  }
+}

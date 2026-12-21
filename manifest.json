@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Draftline for Gmail",
+  "short_name": "Draftline",
+  "description": "Turn a one-line note into an email you can edit, inside Gmail, with your own AI API key.",
+  "version": "1.1.0",
+  "minimum_chrome_version": "124",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://openrouter.ai/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Draftline settings",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/mail/*"],
+      "js": ["content/keys.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://mail.google.com/mail/*"],
+      "js": ["lib/config.js", "lib/draft.js", "ui/dom.js", "ui/styles.js", "ui/bar.js", "content/gmail.js", "content/compose.js"]
+    }
+  ],
+  "commands": {
+    "open-draftline": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Open Draftline on the email you’re writing"
+    }
+  }
+}

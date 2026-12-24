@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inbox - mock mail</title>
+<script>
+  // Stands in for Gmail's keyboard shortcuts, registered as early as the page can.
+  window.leaks = [];
+  window.sent = 0;
+  for (const target of [window, document]) {
+    target.addEventListener("keydown", (event) => {
+      if (target === window) window.leaks.push((event.metaKey || event.ctrlKey ? "mod+" : "") + event.key);
+      if (target === document && (event.metaKey || event.ctrlKey) && event.key === "Enter") window.sent += 1;
+    }, true);
+  }
+  if (location.search.includes("dark")) document.documentElement.classList.add("dark");
+</script>
+<style>
+  :root { --bg: #f6f8fc; --card: #ffffff; --text: #1f1f1f; --soft: #5f6368; --line: #e0e3e7; }
+  .dark { --bg: #111111; --card: #1f1f1f; --text: #e3e3e3; --soft: #9aa0a6; --line: #3c4043; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 Arial, sans-serif; }
+  header { padding: 14px 24px; font-size: 20px; color: var(--soft); }
+  [role="main"] { margin: 0 24px 0 220px; padding: 20px 24px 40px; background: var(--card); border-radius: 16px; min-height: calc(100vh - 80px); }
+  nav { position: fixed; top: 64px; left: 24px; width: 180px; color: var(--soft); line-height: 2.4; }
+  h2.hP { margin: 0 0 16px; font-size: 22px; font-weight: 400; }
+  .adn { margin-bottom: 20px; }
+  .gD { font-weight: 700; }
+  .a3s { margin-top: 8px; }
+  .M9 { border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-top: 16px; max-width: 720px; }
+  .to { color: var(--soft); margin-bottom: 8px; }
+  .Am { outline: 0; min-height: 110px; background: var(--card); color: var(--text); }
+  .overlap .Ap { display: block; }
+  .overlap .Ar.Au { position: relative; display: grid; }
+  .overlap .Ar.Au > * { grid-area: 1 / 1; }
+  .overlap .Ar.Au > .Am { position: relative; z-index: 5; background: transparent; }
+  .send { margin-top: 8px; border: 0; border-radius: 18px; background: #0b57d0; color: #fff; padding: 9px 24px; }
+  .gmail_signature { color: var(--soft); }
+  .AD { position: fixed; right: 24px; bottom: 0; width: 520px; height: 460px; background: var(--card); color: var(--text); box-shadow: 0 8px 28px rgba(0,0,0,.28); border-radius: 10px 10px 0 0; display: flex; flex-direction: column; }
+  .AD .bar { background: #f2f6fc; color: #041e49; padding: 10px 16px; border-radius: 10px 10px 0 0; font-weight: 700; }
+  .AD form { flex: 1; min-height: 0; overflow: auto; padding: 0 16px 12px; }
+  .AD input[type="text"] { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); padding: 9px 0; outline: 0; }
+  .AD .Am { min-height: 200px; padding-top: 8px; }
+</style>
+</head>
+<body>
+<header>Mail</header>
+<nav>Inbox<br>Starred<br>Sent<br>Drafts</nav>
+<div role="main">
+  <h2 class="hP">Launch review on Thursday?</h2>
+  <div class="adn">
+    <span class="gD" name="Priya Raman">Priya Raman</span>
+    <div class="a3s">
+      <div>Hi,</div><div><br></div>
+      <div>Are you free on Thursday to walk through the launch plan? I need about half an hour, and anything after lunch works for me.</div>
+      <div><br></div><div>Priya</div>
+    </div>
+  </div>
+  <form class="M9" onsubmit="event.preventDefault()">
+    <div class="to" name="to">To <span data-name="Priya Raman" email="priya@example.com">Priya Raman</span></div>
+    <input type="hidden" name="subject" value="Re: Launch review on Thursday?">
+    <div id="reply" class="Am" contenteditable="true" role="textbox" aria-label="Message Body"><div><br></div><div class="gmail_signature_prefix">-- </div><div class="gmail_signature" data-smartmail="gmail_signature"><div>Sam Rivera</div><div>Product, Northwind</div></div></div>
+    <button type="button" class="send">Send</button>
+  </form>
+</div>
+<div class="AD" role="dialog" aria-label="New message" hidden>
+  <div class="bar">New message</div>
+  <form class="M9x" onsubmit="event.preventDefault()">
+    <div class="to" name="to">To <span data-name="Dana Okafor" email="dana@example.com">Dana Okafor</span></div>
+    <input type="text" name="subjectbox" placeholder="Subject">
+    <div id="compose" class="Am" contenteditable="true" role="textbox" aria-label="Message Body"><div><br></div></div>
+  </form>
+</div>
+<script>
+  if (location.search.includes("popup")) {
+    document.querySelector(".AD").hidden = false;
+    document.querySelector('[role="main"] form').remove();
+  }
+  if (location.search.includes("overlap")) {
+    document.documentElement.classList.add("overlap");
+    const reply = document.getElementById("reply");
+    const ap = document.createElement("div");
+    ap.className = "Ap";
+    const ar = document.createElement("div");
+    ar.className = "Ar Au";
+    reply.before(ap);
+    ap.append(ar);
+    ar.append(reply);
+  }
+</script>
+</body>
+</html>

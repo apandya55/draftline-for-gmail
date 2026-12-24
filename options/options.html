@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Draftline settings</title>
+  <link rel="icon" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="options.css">
+  <script src="../lib/config.js" defer></script>
+  <script src="../lib/store.js" defer></script>
+  <script src="../lib/providers.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main hidden>
+    <header>
+      <img src="../icons/icon-48.png" width="36" height="36" alt="">
+      <h1>Draftline</h1>
+    </header>
+
+    <form id="connect" class="card" novalidate>
+      <div class="field" id="address-field" hidden>
+        <label for="address">Server address</label>
+        <input id="address" type="url" placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <label for="key" id="key-label">Paste your API key</label>
+        <div class="entry">
+          <input id="key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off">
+          <button type="submit" id="submit" class="primary">Connect</button>
+        </div>
+        <p class="help" id="hint">
+          Get one from
+          <a data-provider="openai" target="_blank" rel="noopener noreferrer">OpenAI</a>,
+          <a data-provider="anthropic" target="_blank" rel="noopener noreferrer">Anthropic</a>,
+          <a data-provider="gemini" target="_blank" rel="noopener noreferrer">Google</a> or
+          <a data-provider="openrouter" target="_blank" rel="noopener noreferrer">OpenRouter</a>
+        </p>
+      </div>
+
+      <fieldset class="segments" id="providers" hidden>
+        <legend>Which service is this key from?</legend>
+      </fieldset>
+
+      <div class="field" id="name-field" hidden>
+        <label for="typed-name">Model name</label>
+        <input id="typed-name" type="text" placeholder="llama3.3" autocomplete="off" spellcheck="false">
+        <p class="help">Only needed if your server doesn’t list its models.</p>
+      </div>
+
+      <div class="links">
+        <button type="button" id="own-server" class="link">Use your own server</button>
+        <button type="button" id="cancel" class="link" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <section id="ready" class="card" hidden aria-labelledby="connection">
+      <h2 id="connection"></h2>
+      <div class="field">
+        <label for="model-select">Model</label>
+        <select id="model-select"></select>
+        <input id="other-model" type="text" aria-label="Model ID" placeholder="Model ID, exactly as the provider writes it" spellcheck="false" hidden>
+      </div>
+      <p class="how">In Gmail, open a reply or a new message and click <strong>Write for me</strong>, or press <kbd id="shortcut">Alt+Shift+D</kbd>.</p>
+      <a class="primary" href="https://mail.google.com/mail/" target="_blank" rel="noopener noreferrer">Open Gmail</a>
+      <div class="links">
+        <button type="button" id="add" class="link">Add another key</button>
+        <button type="button" id="refresh" class="link">Refresh models</button>
+        <button type="button" id="remove" class="link">Remove key</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+
+    <details class="card" id="options">
+      <summary>Options <span id="saved" class="saved" role="status"></span></summary>
+      <div class="body">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" type="text" autocomplete="name" placeholder="Sam Rivera">
+          <p class="help">Signs off the email when Gmail isn’t adding your signature.</p>
+        </div>
+        <div class="field">
+          <label for="style">How you write</label>
+          <textarea id="style" rows="2" placeholder="Short, with contractions. I sign off with “Thanks”."></textarea>
+        </div>
+        <fieldset class="segments" id="tone"><legend>Tone</legend></fieldset>
+        <fieldset class="segments" id="length"><legend>Length</legend></fieldset>
+        <label class="check">
+          <input id="use-thread" type="checkbox">
+          <span>Read the conversation when replying</span>
+        </label>
+        <label class="check">
+          <input id="remember" type="checkbox">
+          <span>Keep my keys after Chrome restarts</span>
+        </label>
+        <div class="links">
+          <button type="button" id="change-shortcut" class="link">Change shortcut</button>
+          <button type="button" id="erase" class="link danger">Erase everything</button>
+        </div>
+      </div>
+    </details>
+
+    <p class="foot">What you type, and the conversation when you’re replying, goes straight to your provider. Draftline has no server.</p>
+  </main>
+
+  <dialog id="erase-dialog" aria-labelledby="erase-title">
+    <form method="dialog">
+      <h2 id="erase-title">Erase all Draftline data?</h2>
+      <p>Your keys and preferences will be removed from this browser. Your emails aren’t touched.</p>
+      <div class="actions">
+        <button value="cancel" class="quiet" autofocus>Cancel</button>
+        <button value="erase" class="destructive">Erase everything</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

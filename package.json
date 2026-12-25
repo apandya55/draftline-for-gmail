@@ -1,13 +1,33 @@
 {
   "name": "draftline-for-gmail",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Turn a one-line note into an email you can edit, inside Gmail, with your own AI API key.",
   "license": "MIT",
+  "homepage": "https://github.com/apandya55/draftline-for-gmail#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apandya55/draftline-for-gmail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/apandya55/draftline-for-gmail/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "gmail",
+    "email",
+    "ai",
+    "byok",
+    "openai",
+    "anthropic",
+    "gemini",
+    "openrouter",
+    "ollama"
+  ],
   "scripts": {
     "test:unit": "node --test test/unit.test.mjs",
     "test:e2e": "node test/e2e.mjs",
     "test": "npm run test:unit && npm run test:e2e",
-    "pack": "mkdir -p dist && rm -f dist/draftline-1.1.0.zip && zip -r dist/draftline-1.1.0.zip manifest.json background.js content icons lib options ui -x '*.DS_Store'"
+    "pack": "mkdir -p dist && rm -f dist/draftline-$npm_package_version.zip && zip -r dist/draftline-$npm_package_version.zip manifest.json background.js content icons lib options ui -x '*.DS_Store'"
   }
 }

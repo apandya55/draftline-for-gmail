@@ -17,7 +17,7 @@
   let keys = {};
   let busy = false;
   let adding = false; // connected already, and adding a second key
-  let server = false; // connecting their own server rather than pasting a key
+  let server = false; // connecting a custom OpenAI-compatible provider or local server
   let typingOther = false;
   let picked = ""; // the service they chose for a key we don't recognise
 
@@ -49,10 +49,10 @@
     const key = D.ai.cleanKey(keyInput.value);
     $("address-field").hidden = !server;
     $("name-field").hidden = !server;
-    $("key-label").textContent = server ? "API key, if your server needs one" : "Paste your API key";
+    $("key-label").textContent = server ? "API key (optional for local servers)" : "Paste your API key";
     $("hint").hidden = server;
     $("providers").hidden = server || key.length < 8 || Boolean(recognise(key));
-    $("own-server").textContent = server ? "Use an API key instead" : "Use your own server";
+    $("own-server").textContent = server ? "Use a built-in provider instead" : "Use a custom provider or server";
     $("cancel").hidden = !adding;
     $("submit").textContent = busy ? "Connecting…" : "Connect";
     $("submit").disabled = $("refresh").disabled = busy;
@@ -70,7 +70,7 @@
 
   function renderReady() {
     const id = current();
-    $("connection").textContent = `Ready to write with ${id === "custom" ? "your server" : D.providers[id].label}`;
+    $("connection").textContent = `Ready to write with ${id === "custom" ? "your custom provider" : D.providers[id].label}`;
     // Every connected service shares one list, so switching is just picking a model.
     const groups = allConnected().map((item) => make("optgroup", { label: D.providers[item].label }, ...modelOptions(item)));
     select.replaceChildren(...groups, make("option", { value: OTHER }, "Another model…"));
@@ -147,14 +147,14 @@
       return;
     }
     if (id === "custom" && !baseUrl) {
-      setStatus("Enter a full address, such as http://localhost:11434/v1. Only this computer can use plain http.", "bad");
+      setStatus("Enter a full URL, such as https://api.groq.com/openai/v1 or http://localhost:11434/v1. Only local servers can use plain http.", "bad");
       addressInput.focus();
       return;
     }
     try {
       // Chrome only allows asking for access straight from the click, so this comes first.
       if (id === "custom" && !(await chrome.permissions.request({ origins: [D.ai.originPattern(baseUrl)] }))) {
-        setStatus("Draftline needs access to that address to talk to your server.", "bad");
+        setStatus("Draftline needs access to that URL to talk to your custom provider.", "bad");
         return;
       }
       busy = true;

@@ -45,7 +45,7 @@ async function connect({ provider: id, key: pasted, baseUrl: typedUrl, model }) 
   const [saved, settings] = await Promise.all([D.store.keys(), D.store.load()]);
   const custom = id === "custom";
   const baseUrl = custom ? D.ai.cleanBaseUrl(typedUrl ?? "") : "";
-  if (custom && !baseUrl) throw new D.ProviderError("address", "Enter a full address, such as http://localhost:11434/v1. Only local servers can use http.");
+  if (custom && !baseUrl) throw new D.ProviderError("address", "Enter a full URL, such as https://api.groq.com/openai/v1 or http://localhost:11434/v1. Only local servers can use plain http.");
   // A key saved for one server must never be sent to another.
   const otherServer = custom && (!settings.baseUrl || new URL(settings.baseUrl).origin !== new URL(baseUrl).origin);
   const key = D.ai.cleanKey(pasted ?? "") || (otherServer ? "" : saved[id]) || "";
@@ -61,7 +61,7 @@ async function connect({ provider: id, key: pasted, baseUrl: typedUrl, model }) 
     // Some compatible servers have no model list. That's fine as long as we know which model to ask for.
     if (!(custom && model && ["model", "request"].includes(error.code))) throw error;
   }
-  if (custom && !models.length && !model) throw new D.ProviderError("model", "This server didn't list any models. Enter the model name yourself.");
+  if (custom && !models.length && !model) throw new D.ProviderError("model", "This endpoint didn't list any models. Enter the model ID yourself.");
 
   if (key) await D.store.saveKey(id, key);
   else if (custom) await D.store.removeKey(id);
@@ -84,7 +84,7 @@ async function generate(port, request, signal) {
     const { settings, id, key, model, ready } = await connection();
     if (!ready) throw new D.ProviderError("setup", "Connect an AI provider to start writing.");
     if (id === "custom" && !(await chrome.permissions.contains({ origins: [D.ai.originPattern(settings.baseUrl)] }))) {
-      throw new D.ProviderError("setup", "Chrome no longer lets Draftline reach your server. Reconnect it in settings.");
+      throw new D.ProviderError("setup", "Chrome no longer lets Draftline reach your custom provider. Reconnect it in settings.");
     }
     if (!request?.prompt?.trim() && !request?.change?.trim()) throw new D.ProviderError("request", "Say what the email should do first.");
 

@@ -49,10 +49,10 @@ export async function startMock(work) {
     if (state.mode === "unauthorized") return json({ error: { message: "Incorrect API key provided", code: "invalid_api_key" } }, 401);
 
     if (request.method === "GET") {
-      if (host === "api.openai.com") return json({ data: [{ id: "gpt-6.1-terra" }, { id: "gpt-6-luna" }, { id: "gpt-6.2-sol" }, { id: "gpt-image-2" }] });
-      if (host === "api.anthropic.com") return json({ data: [{ id: "claude-opus-5-6", display_name: "Claude Opus 5.6" }, { id: "claude-haiku-5-5", display_name: "Claude Haiku 5.5" }] });
-      if (host === "generativelanguage.googleapis.com") return json({ models: [{ name: "models/gemini-3.8-flash", displayName: "Gemini 3.8 Flash", supportedGenerationMethods: ["generateContent"] }] });
-      if (host === "openrouter.ai") return json(path.endsWith("/key") ? { data: {} } : { data: [{ id: "openai/gpt-6.1-terra", name: "OpenAI: GPT-6.1 Terra" }] });
+      if (host === "api.openai.com") return json({ data: [{ id: "gpt-6.2-sol" }, { id: "gpt-6.1-terra" }, { id: "gpt-6-luna" }, { id: "gpt-image-2" }] });
+      if (host === "api.anthropic.com") return json({ data: [{ id: "claude-sonnet-5-6", display_name: "Claude Sonnet 5.6" }, { id: "claude-opus-5-6", display_name: "Claude Opus 5.6" }, { id: "claude-haiku-5-5", display_name: "Claude Haiku 5.5" }] });
+      if (host === "generativelanguage.googleapis.com") return json({ models: [{ name: "models/gemini-4-neon", displayName: "Gemini 4 Neon", supportedGenerationMethods: ["generateContent"] }, { name: "models/gemini-4-hydrogen", displayName: "Gemini 4 Hydrogen", supportedGenerationMethods: ["generateContent"] }] });
+      if (host === "openrouter.ai") return json(path.endsWith("/key") ? { data: {} } : { data: [{ id: "google/gemini-4-neon", name: "Google: Gemini 4 Neon" }] });
       return json({ data: [{ id: "llama3.3" }] });
     }
 

@@ -1,17 +1,17 @@
-# Privacy Policy — Draftline for Gmail
+# Privacy Policy: Draftline for Gmail
 
 Draftline has no backend server, no account system, no analytics, and no telemetry.
 
 ## What data is processed
 
-When you ask Draftline to draft or revise an email inside Gmail, the extension sends only what is needed to generate that draft directly from your browser to the AI provider you configured (OpenAI, Anthropic, Google Gemini, OpenRouter, or your own OpenAI-compatible server):
+When you ask Draftline to draft or revise an email inside Gmail, the extension sends only what is needed to generate that draft straight from your browser to the AI provider you configured (OpenAI, Anthropic, Google Gemini, OpenRouter, or a custom OpenAI-compatible provider or local server):
 
 - The instruction you typed in the Draftline bar
 - Any rough draft text already in the compose body
 - Your writing preferences from Draftline settings (tone, length, name, and writing notes)
-- When replying and **Thread** context is enabled: the subject, recipient names, and the conversation text of the open thread (excluding attachments)
+- When replying with **Thread** context enabled: the subject, recipient names, and the conversation text of the open thread (excluding attachments)
 
-You can exclude the thread for a single email by clicking the **Thread** chip, or disable it globally in Options.
+You can leave out the thread for a single email by clicking the **Thread** chip, or turn it off globally in Options.
 
 ## API keys and local storage
 

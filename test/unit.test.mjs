@@ -181,6 +181,24 @@ describe("reading the model's reply", () => {
     assert.deepEqual(D.draft.blanks("On [date] at [time]").map((blank) => blank.text), ["[date]", "[time]"]);
     assert.deepEqual(D.draft.unexpectedLinks("See https://a.test/x. And www.b.test", "my note mentions https://a.test/x"), ["www.b.test"]);
   });
+
+  test("strips invisible Unicode characters and normalizes narrow/non-breaking spaces", () => {
+    const dirty = "Hi\u200b Priya,\n\nWe\u202fcan meet at 2:00\u00a0pm.\ufeff\u200e";
+    assert.equal(D.draft.parse(dirty, { done: true }).body, "Hi Priya,\n\nWe can meet at 2:00 pm.");
+  });
+});
+
+describe("latest model defaults", () => {
+  test("prefers current flagship models and sends low thinking for Gemini 4", async () => {
+    assert.equal(D.providers.gemini.preferred[0], "gemini-4-neon");
+    assert.equal(D.providers.openai.preferred[0], "gpt-6.2-sol");
+    assert.equal(D.providers.anthropic.preferred[0], "claude-sonnet-5-6");
+    const result = await write("gemini", [
+      sse(data({ candidates: [{ content: { parts: [{ text: "ok" }] }, finishReason: "STOP" }] })),
+    ], { model: "gemini-4-neon" });
+    assert.equal(result.end, "stop");
+    assert.deepEqual(result.sent[0].body.generationConfig.thinkingConfig, { thinkingLevel: "low" });
+  });
 });
 
 describe("the prompt", () => {
@@ -205,6 +223,8 @@ describe("the prompt", () => {
     }, settings);
     assert.match(system, /honorifics/i);
     assert.match(system, /Last, First/);
+    assert.match(system, /first sentence/i);
+    assert.match(system, /negative parallelisms/i);
     assert.match(user, /<recipients>\nDamon Toone\n<\/recipients>/);
     assert.match(user, /Hi Mr\. Toone/);
   });

@@ -21,8 +21,9 @@
 
     <form id="connect" class="card" novalidate>
       <div class="field" id="address-field" hidden>
-        <label for="address">Server address</label>
-        <input id="address" type="url" placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false">
+        <label for="address">Provider or server URL</label>
+        <input id="address" type="url" placeholder="https://api.example.com/v1 or http://localhost:11434/v1" autocomplete="off" spellcheck="false">
+        <p class="help">Works with any OpenAI-compatible provider (Groq, Mistral, Together, DeepSeek) or a local server like Ollama or LM Studio.</p>
       </div>
 
       <div class="field">
@@ -45,13 +46,13 @@
       </fieldset>
 
       <div class="field" id="name-field" hidden>
-        <label for="typed-name">Model name</label>
+        <label for="typed-name">Model ID</label>
         <input id="typed-name" type="text" placeholder="llama3.3" autocomplete="off" spellcheck="false">
-        <p class="help">Only needed if your server doesn’t list its models.</p>
+        <p class="help">Only needed if this provider or server doesn’t list its models.</p>
       </div>
 
       <div class="links">
-        <button type="button" id="own-server" class="link">Use your own server</button>
+        <button type="button" id="own-server" class="link">Use a custom provider or server</button>
         <button type="button" id="cancel" class="link" hidden>Cancel</button>
       </div>
     </form>
